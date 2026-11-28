@@ -9,6 +9,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -77,7 +78,7 @@ object CapsuleDefaults {
         @Composable get() = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
 
     val containerColor: Color
-        @Composable get() = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.75f)
+        @Composable get() = MaterialTheme.colorScheme.surfaceContainer
 
     @Composable
     fun blurStyle(tintColor: Color = MaterialTheme.colorScheme.surfaceContainer): HazeBlurStyle {
@@ -87,6 +88,8 @@ object CapsuleDefaults {
         }
     }
 }
+
+private const val CapsuleBlurEnabled = false
 
 private val CapsuleBarHeight get() = CapsuleDefaults.Size + CapsuleDefaults.VerticalPadding * 2
 
@@ -118,14 +121,15 @@ fun CapsuleSurface(
     onClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val fillColor = if (hazeState != null) {
+    val useBlur = CapsuleBlurEnabled && hazeState != null
+    val fillColor = if (useBlur) {
         Color.Transparent
     } else {
         CapsuleDefaults.containerColor
     }
     Surface(
         modifier = modifier.then(
-            if (hazeState != null) {
+            if (useBlur) {
                 Modifier
                     .clip(shape)
                     .hazeBlur(
@@ -314,13 +318,17 @@ fun CapsuleHeader(
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "appBarContainerColor",
     )
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .hazeBlur(
+    val blurModifier =
+        if (CapsuleBlurEnabled) {
+            Modifier.hazeBlur(
                 input = HazeInput.Backdrop(hazeState),
                 style = CapsuleDefaults.blurStyle(tintColor = appBarContainerColor),
-            ),
+            )
+        } else {
+            Modifier.background(appBarContainerColor)
+        }
+    Column(
+        modifier = modifier.fillMaxWidth().then(blurModifier),
         content = content,
     )
 }

@@ -1,0 +1,48 @@
+name: Build skin APK
+
+on:
+  push:
+    branches: [ "m3-skin" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - uses: ./.github/actions/load-build-versions
+      - uses: ./.github/actions/setup-ndk
+      - uses: ./.github/actions/setup-jbr
+      - uses: ./.github/actions/gradle-cache
+        with:
+          read-only: 'true'
+          build-cache-name: release-android
+      - uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - uses: ./.github/actions/go-android-cache
+        with:
+          read-only: 'true'
+      - name: Prepare assets
+        run: make assets
+      - name: Build Android libcore
+        run: make libcore_android
+      - name: Download Go modules
+        run: cd libcore && go mod download
+      - name: Generate about libraries metadata
+        run: make aboutlibraries_go aboutlibraries_android
+      - name: Build debug APK
+        run: BUILD_PLUGIN=none ./gradlew androidApp:assembleFossDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk-debug
+          path: androidApp/build/outputs/apk/**/*.apk
+          if-no-files-found: error

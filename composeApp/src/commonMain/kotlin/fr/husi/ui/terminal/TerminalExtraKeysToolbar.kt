@@ -83,10 +83,7 @@ fun TerminalExtraKeysToolbar(
         expanded = true,
         modifier = modifier
             .clip(shape)
-            .hazeBlur(
-                input = HazeInput.Backdrop(hazeState),
-                style = CapsuleDefaults.blurStyle(),
-            )
+            .background(CapsuleDefaults.containerColor)
             .border(1.dp, CapsuleDefaults.borderColor, shape),
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
             toolbarContainerColor = Color.Transparent,
