@@ -6,7 +6,9 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import fr.husi.compose.material3.Text
+import fr.husi.compose.material3.menuRevealItem
 
 data class DropdownMenuAction(
     val text: String,
@@ -26,6 +28,7 @@ fun DropdownMenuActions(actions: List<DropdownMenuAction>) {
             )
         } else {
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(action.text) },
                 onClick = action.onClick,
                 shape = shape,

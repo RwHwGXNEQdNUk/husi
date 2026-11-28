@@ -22,6 +22,7 @@ import fr.husi.resources.select_apps
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.random.Random
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -62,6 +63,7 @@ internal actual fun AppListScreen(
         modifier = modifier,
         dropdownMenuItems = { onDismiss ->
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.invert_selections)) },
                 onClick = {
                     viewModel.invertSections()
@@ -75,6 +77,7 @@ internal actual fun AppListScreen(
                 },
             )
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.clear_selections)) },
                 onClick = {
                     viewModel.clearSections()

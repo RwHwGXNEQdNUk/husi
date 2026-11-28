@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import fr.husi.utils.PackageCache
 import fr.husi.resources.*
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -74,6 +75,7 @@ internal actual fun AppManagerScreen(
         },
         dropdownMenuItems = { onDismiss ->
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.action_scan_china_apps)) },
                 onClick = {
                     viewModel.scanChinaApps()
@@ -87,6 +89,7 @@ internal actual fun AppManagerScreen(
                 },
             )
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.invert_selections)) },
                 onClick = {
                     viewModel.invertSections()
@@ -100,6 +103,7 @@ internal actual fun AppManagerScreen(
                 },
             )
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.clear_selections)) },
                 onClick = {
                     viewModel.clearSections()

@@ -120,6 +120,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 private const val ASSET_BUILT_IN = 0
 private const val ASSET_CUSTOM = 1
@@ -316,6 +317,7 @@ internal fun AssetsScreen(
                                         shapes = MenuDefaults.groupShape(0, 1),
                                     ) {
                                         DropdownMenuItem(
+                                            modifier = Modifier.menuRevealItem(),
                                             selected = false,
                                             text = { Text(stringResource(Res.string.reset_rule_set)) },
                                             onClick = {
@@ -329,6 +331,7 @@ internal fun AssetsScreen(
                                             shapes = MenuDefaults.itemShape(0, 3),
                                         )
                                         DropdownMenuItem(
+                                            modifier = Modifier.menuRevealItem(),
                                             selected = false,
                                             text = { Text(stringResource(Res.string.action_import_file)) },
                                             onClick = {
@@ -341,6 +344,7 @@ internal fun AssetsScreen(
                                             shapes = MenuDefaults.itemShape(1, 3),
                                         )
                                         DropdownMenuItem(
+                                            modifier = Modifier.menuRevealItem(),
                                             selected = false,
                                             text = { Text(stringResource(Res.string.import_url)) },
                                             onClick = {

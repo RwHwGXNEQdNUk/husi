@@ -31,6 +31,7 @@ import io.github.vinceglb.filekit.write
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 actual fun QRCodeDialog(
@@ -113,6 +114,7 @@ actual fun QRCodeDialog(
                     ),
                 ) {
                     DropdownMenuItem(
+                        modifier = Modifier.menuRevealItem(),
                         text = { Text(stringResource(Res.string.action_copy)) },
                         onClick = {
                             showMenu = false
@@ -128,6 +130,7 @@ actual fun QRCodeDialog(
                         },
                     )
                     DropdownMenuItem(
+                        modifier = Modifier.menuRevealItem(),
                         text = { Text(stringResource(Res.string.save_to_system)) },
                         onClick = {
                             showMenu = false
@@ -141,6 +144,7 @@ actual fun QRCodeDialog(
                         },
                     )
                     DropdownMenuItem(
+                        modifier = Modifier.menuRevealItem(),
                         text = { Text(stringResource(Res.string.share)) },
                         onClick = {
                             showMenu = false

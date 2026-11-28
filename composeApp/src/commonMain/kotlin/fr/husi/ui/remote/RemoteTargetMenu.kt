@@ -4,6 +4,7 @@ import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.rememberCoroutineScope
 import fr.husi.compose.DropdownMenuSectionHeader
 import fr.husi.compose.material3.Text
@@ -14,6 +15,7 @@ import fr.husi.resources.remote_target_local
 import fr.husi.resources.remote_target_manage
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 fun RemoteTargetMenuContent(
@@ -35,6 +37,7 @@ fun RemoteTargetMenuContent(
         DropdownMenuSectionHeader(stringResource(Res.string.remote_target))
         if (onSelectLocal != null)
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 selected = activeId == null,
                 onClick = {
                     onDismiss()
@@ -45,6 +48,7 @@ fun RemoteTargetMenuContent(
             )
         servers.forEachIndexed { index, server ->
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 selected = activeId == server.id,
                 onClick = {
                     onDismiss()
@@ -55,6 +59,7 @@ fun RemoteTargetMenuContent(
             )
         }
         DropdownMenuItem(
+            modifier = Modifier.menuRevealItem(),
             text = { Text(stringResource(Res.string.remote_target_manage)) },
             onClick = {
                 onDismiss()

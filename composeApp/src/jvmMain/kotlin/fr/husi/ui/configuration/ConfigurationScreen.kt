@@ -181,6 +181,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.reflect.KClass
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 fun ConfigurationScreen(
@@ -613,6 +614,7 @@ fun ConfigurationScreen(
                                     )
                                     orders.forEachIndexed { i, option ->
                                         DropdownMenuItem(
+                                            modifier = Modifier.menuRevealItem(),
                                             selected = currentOrder == i,
                                             onClick = {
                                                 showOrderMenu = false

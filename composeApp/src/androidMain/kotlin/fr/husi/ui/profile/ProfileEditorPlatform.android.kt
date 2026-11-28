@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.compose.material3.DropdownMenuItem
 import fr.husi.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
@@ -14,6 +15,7 @@ import fr.husi.lib.R
 import fr.husi.resources.Res
 import fr.husi.resources.create_shortcut
 import org.jetbrains.compose.resources.stringResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 internal actual fun platformSupportShortcut(): Boolean {
@@ -25,6 +27,7 @@ internal actual fun platformSupportShortcut(): Boolean {
 internal actual fun ShortcutMenuItem(entity: ProxyEntity, postClick: () -> Unit) {
     val context = LocalContext.current
     DropdownMenuItem(
+        modifier = Modifier.menuRevealItem(),
         text = { Text(stringResource(Res.string.create_shortcut)) },
         onClick = {
             val name = entity.displayName()

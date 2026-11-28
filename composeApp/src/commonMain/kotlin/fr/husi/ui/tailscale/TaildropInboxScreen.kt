@@ -57,6 +57,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 internal data class InboxMenuAction(
     val label: StringResource,
@@ -305,6 +306,7 @@ private fun InboxOverflowMenu(actions: List<InboxMenuAction>) {
             DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
                 for ((index, action) in actions.withIndex()) {
                     DropdownMenuItem(
+                        modifier = Modifier.menuRevealItem(),
                         selected = false,
                         text = { Text(stringResource(action.label)) },
                         onClick = {

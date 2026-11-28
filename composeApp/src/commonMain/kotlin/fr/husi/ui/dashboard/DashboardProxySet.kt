@@ -81,6 +81,7 @@ import fr.husi.resources.undo
 import io.github.oikvpqya.compose.fastscroller.rememberScrollbarAdapter
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 internal fun DashboardProxySetScreen(
@@ -357,6 +358,7 @@ private fun ProxySetCard(
                                 shape = MenuDefaults.standaloneGroupShape,
                             ) {
                                 DropdownMenuItem(
+                                    modifier = Modifier.menuRevealItem(),
                                     text = { Text(stringResource(Res.string.connection_test)) },
                                     onClick = {
                                         selectedProxyMenuExpanded = false
@@ -366,6 +368,7 @@ private fun ProxySetCard(
                                 )
                                 if (proxySet.fixed.isNotEmpty()) {
                                     DropdownMenuItem(
+                                        modifier = Modifier.menuRevealItem(),
                                         text = { Text(stringResource(Res.string.smart_clear_fixed)) },
                                         onClick = {
                                             selectedProxyMenuExpanded = false
@@ -550,6 +553,7 @@ private fun ProxyCard(
             shape = MenuDefaults.standaloneGroupShape,
         ) {
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.connection_test)) },
                 onClick = {
                     menuExpanded = false
@@ -559,6 +563,7 @@ private fun ProxyCard(
             )
             if (isFixed && clearFixed != null) {
                 DropdownMenuItem(
+                    modifier = Modifier.menuRevealItem(),
                     text = { Text(stringResource(Res.string.smart_clear_fixed)) },
                     onClick = {
                         menuExpanded = false

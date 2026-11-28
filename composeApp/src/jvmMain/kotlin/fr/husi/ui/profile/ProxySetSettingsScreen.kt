@@ -98,6 +98,7 @@ import me.zhanghai.compose.preference.ListPreferenceType
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 /** A provider being added (negative [index]) or edited in a dialog. */
 private sealed interface ProviderEdit {
@@ -405,6 +406,7 @@ private fun AddSourceCard(
             shape = MenuDefaults.standaloneGroupShape,
         ) {
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 selected = false,
                 text = { Text(stringResource(Res.string.add_profile)) },
                 onClick = {
@@ -414,6 +416,7 @@ private fun AddSourceCard(
                 shapes = MenuDefaults.itemShape(0, 3),
             )
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 selected = false,
                 text = { Text(stringResource(Res.string.add_group)) },
                 onClick = {
@@ -423,6 +426,7 @@ private fun AddSourceCard(
                 shapes = MenuDefaults.itemShape(1, 3),
             )
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 selected = false,
                 text = { Text(stringResource(Res.string.add_proxy_set_members)) },
                 onClick = {

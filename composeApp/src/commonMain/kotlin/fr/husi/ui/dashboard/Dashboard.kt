@@ -116,6 +116,7 @@ import fr.husi.ui.openvpn.OpenVPNAuthActions
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 internal enum class DashboardPage {
     Stats,
@@ -336,6 +337,7 @@ internal fun DashboardContent(
                                             ) {
                                                 DropdownMenuSectionHeader(stringResource(Res.string.sort))
                                                 DropdownMenuItem(
+                                                    modifier = Modifier.menuRevealItem(),
                                                     selected = !uiState.isDescending,
                                                     onClick = {
                                                         dashboardViewModel.setSortDescending(false)
@@ -345,6 +347,7 @@ internal fun DashboardContent(
                                                     shapes = MenuDefaults.itemShape(0, 2),
                                                 )
                                                 DropdownMenuItem(
+                                                    modifier = Modifier.menuRevealItem(),
                                                     selected = uiState.isDescending,
                                                     onClick = {
                                                         dashboardViewModel.setSortDescending(true)
@@ -376,6 +379,7 @@ internal fun DashboardContent(
                                                         else -> throw IllegalArgumentException("$sortMode impossible")
                                                     }
                                                     DropdownMenuItem(
+                                                        modifier = Modifier.menuRevealItem(),
                                                         checked = sortMode == uiState.sortMode,
                                                         onCheckedChange = {
                                                             if (!it) return@DropdownMenuItem
@@ -398,6 +402,7 @@ internal fun DashboardContent(
                                             ) {
                                                 DropdownMenuSectionHeader(stringResource(Res.string.connection_status))
                                                 DropdownMenuItem(
+                                                    modifier = Modifier.menuRevealItem(),
                                                     text = { Text(stringResource(Res.string.active)) },
                                                     onClick = {
                                                         dashboardViewModel.setQueryActivate(!uiState.showActivate)
@@ -411,6 +416,7 @@ internal fun DashboardContent(
                                                     shape = MenuDefaults.itemShape(0, 2).shape,
                                                 )
                                                 DropdownMenuItem(
+                                                    modifier = Modifier.menuRevealItem(),
                                                     text = { Text(stringResource(Res.string.connection_status_closed)) },
                                                     onClick = {
                                                         dashboardViewModel.setQueryClosed(!uiState.showClosed)
@@ -698,6 +704,7 @@ private fun EditWidgetsMenuItem(
     onClick: () -> Unit,
 ) {
     DropdownMenuItem(
+        modifier = Modifier.menuRevealItem(),
         text = {
             Text(
                 stringResource(
@@ -729,6 +736,7 @@ private fun ProxySetOrderMenuItems(
             else -> continue
         }
         DropdownMenuItem(
+            modifier = Modifier.menuRevealItem(),
             selected = proxySetOrder == order,
             onClick = { onSelect(order) },
             text = { Text(stringResource(text)) },

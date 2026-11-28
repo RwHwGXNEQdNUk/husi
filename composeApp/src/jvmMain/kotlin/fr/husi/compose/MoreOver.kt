@@ -15,6 +15,7 @@ import fr.husi.resources.more_vert
 import fr.husi.resources.navigate_next
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 fun ExpandableDropdownMenuItem(
@@ -24,6 +25,7 @@ fun ExpandableDropdownMenuItem(
     onClick: () -> Unit,
 ) {
     DropdownMenuItem(
+        modifier = Modifier.menuRevealItem(),
         onClick = onClick,
         text = { Text(text) },
         shape = shape,

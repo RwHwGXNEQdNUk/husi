@@ -175,6 +175,7 @@ import kotlinx.coroutines.withContext
 import me.zhanghai.compose.preference.ListPreferenceType
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 private const val KEY_ACTION_OPTIONS = "action_options"
 private const val CUSTOM_OUTBOUND_OPTION = -5L // Placeholder
@@ -291,6 +292,7 @@ internal fun RouteSettingsScreen(
                                     shapes = MenuDefaults.groupShape(0, 3),
                                 ) {
                                     DropdownMenuItem(
+                                        modifier = Modifier.menuRevealItem(),
                                         checked = uiState.invert,
                                         onCheckedChange = viewModel::setInvert,
                                         text = { Text(stringResource(Res.string.route_invert)) },
@@ -303,6 +305,7 @@ internal fun RouteSettingsScreen(
                                 ) {
                                     DropdownMenuSectionHeader(stringResource(Res.string.custom_config))
                                     DropdownMenuItem(
+                                        modifier = Modifier.menuRevealItem(),
                                         text = { Text(stringResource(Res.string.menu_route)) },
                                         onClick = {
                                             showExpandedMenu = false
@@ -316,6 +319,7 @@ internal fun RouteSettingsScreen(
                                         shape = MenuDefaults.itemShape(0, 2).shape,
                                     )
                                     DropdownMenuItem(
+                                        modifier = Modifier.menuRevealItem(),
                                         text = { Text(stringResource(Res.string.cag_dns)) },
                                         onClick = {
                                             showExpandedMenu = false
@@ -335,6 +339,7 @@ internal fun RouteSettingsScreen(
                                     shapes = MenuDefaults.groupShape(2, 3),
                                 ) {
                                     DropdownMenuItem(
+                                        modifier = Modifier.menuRevealItem(),
                                         selected = uiState.dnsOnly,
                                         onClick = {
                                             showExpandedMenu = false

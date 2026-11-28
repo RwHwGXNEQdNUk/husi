@@ -92,6 +92,7 @@ import io.github.oikvpqya.compose.fastscroller.rememberScrollbarAdapter
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 fun <Level> LogcatContent(
@@ -255,6 +256,7 @@ fun <Level> LogcatContent(
                                         shapes = MenuDefaults.groupShape(1, 3),
                                     ) {
                                         DropdownMenuItem(
+                                            modifier = Modifier.menuRevealItem(),
                                             text = {
                                                 Text(stringResource(Res.string.clear_logcat))
                                             },
@@ -283,6 +285,7 @@ fun <Level> LogcatContent(
                                         val levels = levels
                                         for ((index, level) in levels.withIndex()) {
                                             DropdownMenuItem(
+                                                modifier = Modifier.menuRevealItem(),
                                                 text = { Text(levelLabel(level)) },
                                                 onClick = {
                                                     onSetLogLevel(level)

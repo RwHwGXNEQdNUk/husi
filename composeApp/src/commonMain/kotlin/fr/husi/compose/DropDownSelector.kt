@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
 import fr.husi.compose.material3.Text
+import fr.husi.compose.material3.menuRevealItem
 
 /**
  * @param textToValue Supplying it enables typing and converts each edit into a value for [onValueChange].
@@ -80,6 +81,7 @@ fun <T> DropDownSelector(
             for ((i, item) in values.withIndex()) {
                 val isSelected = item == value
                 DropdownMenuItem(
+                    modifier = Modifier.menuRevealItem(),
                     selected = isSelected,
                     text = {
                         Text(displayValue(item))

@@ -115,6 +115,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 fun RouteScreen(
@@ -208,6 +209,7 @@ fun RouteScreen(
                                 containerColor = MenuDefaults.groupStandardContainerColor,
                             ) {
                                 DropdownMenuItem(
+                                    modifier = Modifier.menuRevealItem(),
                                     text = { Text(stringResource(Res.string.reset)) },
                                     onClick = {
                                         showMoreAction = false

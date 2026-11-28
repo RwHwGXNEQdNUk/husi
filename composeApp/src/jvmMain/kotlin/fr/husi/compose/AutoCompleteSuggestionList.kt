@@ -21,6 +21,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import fr.husi.compose.material3.menuRevealItem
 
 private val SuggestionListMaxHeight = 200.dp
 
@@ -71,6 +72,7 @@ fun <T> AutoCompleteSuggestionList(
     ) {
         for ((index, suggestion) in suggestions.withIndex()) {
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 selected = index == selectedIndex,
                 text = { itemContent(suggestion) },
                 onClick = { onChooseSuggestion(suggestion) },

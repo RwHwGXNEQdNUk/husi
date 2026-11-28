@@ -62,6 +62,7 @@ import io.github.xchacha20_poly1305.libghostty.compose.GhosttyDialogs
 import io.github.xchacha20_poly1305.libghostty.compose.GhosttyTerminalState
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import fr.husi.compose.material3.menuRevealItem
 
 @Composable
 fun TailscaleSSHTerminalContent(
@@ -171,6 +172,7 @@ private fun SessionMenu(
             shapes = MenuDefaults.groupShape(0, groupCount),
         ) {
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.tailscale_ssh_new_session)) },
                 onClick = {
                     onDismissRequest()
@@ -180,6 +182,7 @@ private fun SessionMenu(
                 shape = MenuDefaults.itemShape(0, 2).shape,
             )
             DropdownMenuItem(
+                modifier = Modifier.menuRevealItem(),
                 text = { Text(stringResource(Res.string.tailscale_ssh_close_session)) },
                 onClick = {
                     onDismissRequest()
@@ -197,6 +200,7 @@ private fun SessionMenu(
                 DropdownMenuSectionHeader(stringResource(Res.string.tailscale_ssh_sessions))
                 sessions.forEachIndexed { index, session ->
                     DropdownMenuItem(
+                        modifier = Modifier.menuRevealItem(),
                         text = { Text(sessionTitle(session)) },
                         onClick = {
                             onDismissRequest()

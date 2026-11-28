@@ -93,6 +93,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.random.Random
+import fr.husi.compose.material3.menuRevealItem
 
 data class ProfileEditorResult(
     val profileId: Long,
@@ -432,6 +433,7 @@ internal fun <T : AbstractBean> ProfileSettingsScreenScaffold(
                                         }
                                         if (showMove) {
                                             DropdownMenuItem(
+                                                modifier = Modifier.menuRevealItem(),
                                                 text = { Text(stringResource(Res.string.move)) },
                                                 onClick = { showMoveDialog = true },
                                             )
@@ -449,6 +451,7 @@ internal fun <T : AbstractBean> ProfileSettingsScreenScaffold(
                                 ) {
                                     DropdownMenuSectionHeader(stringResource(Res.string.custom_config))
                                     DropdownMenuItem(
+                                        modifier = Modifier.menuRevealItem(),
                                         text = { Text(stringResource(Res.string.outbound)) },
                                         onClick = {
                                             showExtendMenu = false
@@ -463,6 +466,7 @@ internal fun <T : AbstractBean> ProfileSettingsScreenScaffold(
                                         shape = MenuDefaults.itemShape(0, 2).shape,
                                     )
                                     DropdownMenuItem(
+                                        modifier = Modifier.menuRevealItem(),
                                         text = { Text(stringResource(Res.string.full)) },
                                         onClick = {
                                             showExtendMenu = false
