@@ -1,12 +1,9 @@
 package fr.husi.compose.material3
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -19,33 +16,45 @@ import androidx.compose.material3.MenuAnchorPosition
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import kotlin.math.max
 
 private val DecelerateEasing = Easing { t -> 1f - (1f - t) * (1f - t) }
 
-private const val RevealDurationMillis = 300
-private const val RevealEdgeFraction = 0.3f
-
 /**
- * Menu popup that wipes its content in from the top instead of scaling the whole surface.
+ * Menu popup that mirrors [com.takisoft.preferencex.animation.SimpleMenuAnimation] — the animation
+ * Exclave's preference dropdowns use (Takisoft preferencex, `preferencex-simplemenu`).
  *
- * Material3's [androidx.compose.material3.DropdownMenuPopup] scales the container 0.8 -> 1.0
- * around the anchor corner, which squashes the text for ~200 ms and reads as a "stamp" popping
- * out. Here the container keeps its final geometry and the content is revealed top-down through
- * a soft mask, so the text is never distorted.
+ * Reproduced from the library source:
+ *  - the popup rect starts as a zero-sized rect at the selected row's centre and grows to the full
+ *    bounds, clipping background and content as it goes;
+ *  - duration = `clamp(max(endWidth, endHeight) / 4096 * 1000, 150, 300)` ms, decelerate;
+ *  - elevation eases in with fast-out-slow-in.
+ *
+ * The per-row stagger (30 ms * distance from the selected row, alpha 0 -> 1 over 200 ms accelerating
+ * plus translationY starting at 20% of a row height over 275 ms decelerating) is applied to the menu
+ * items themselves at the call sites.
  */
 @Composable
 fun ScrollableDropdownMenuPopup(
@@ -69,56 +78,53 @@ fun ScrollableDropdownMenuPopup(
     expandedState.targetState = expanded
 
     if (expandedState.currentState || expandedState.targetState) {
-        val containerAlpha = tween<Float>(durationMillis = 90, easing = DecelerateEasing)
-        val reveal by animateFloatAsState(
-            targetValue = if (expanded) 1f else 0f,
-            animationSpec = tween(durationMillis = RevealDurationMillis, easing = DecelerateEasing),
-            label = "menuReveal",
-        )
+        var containerSize by remember { mutableStateOf(IntSize.Zero) }
+        val reveal = remember { Animatable(0f) }
+
+        LaunchedEffect(expanded, containerSize) {
+            if (!expanded) {
+                reveal.snapTo(0f)
+                return@LaunchedEffect
+            }
+            if (containerSize.width == 0 || containerSize.height == 0) return@LaunchedEffect
+            val longest = max(containerSize.width, containerSize.height)
+            val duration = ((longest / 4096f) * 1000f).toInt().coerceIn(150, 300)
+            reveal.animateTo(1f, tween(durationMillis = duration, easing = DecelerateEasing))
+        }
+
         Popup(
             onDismissRequest = onDismissRequest,
             popupPositionProvider = positionProvider,
             properties = PopupProperties(focusable = true),
         ) {
-            AnimatedVisibility(
-                visibleState = expandedState,
-                enter = fadeIn(animationSpec = containerAlpha),
-                exit = fadeOut(animationSpec = containerAlpha),
+            val width = containerSize.width.toFloat()
+            val height = containerSize.height.toFloat()
+            val full = Rect(0f, 0f, width, height)
+            val origin = Rect(width / 2f, height / 2f, width / 2f, height / 2f)
+            val rect = lerp(origin, full, reveal.value.coerceIn(0f, 1f))
+
+            Surface(
+                modifier = Modifier
+                    .onSizeChanged { containerSize = it }
+                    .clip(RectShape(rect)),
+                shape = MenuDefaults.shape,
+                color = MenuDefaults.containerColor,
+                tonalElevation = MenuDefaults.TonalElevation,
+                shadowElevation = MenuDefaults.ShadowElevation,
             ) {
-                Surface(
-                    shape = MenuDefaults.shape,
-                    color = MenuDefaults.containerColor,
-                    tonalElevation = MenuDefaults.TonalElevation,
-                    shadowElevation = MenuDefaults.ShadowElevation,
-                ) {
-                    Column(
-                        modifier = modifier
-                            .heightIn(max = maxHeight)
-                            .clip(MenuDefaults.shape)
-                            .verticalScroll(rememberScrollState())
-                            .padding(vertical = 8.dp)
-                            .wipeReveal(reveal),
-                        content = content,
-                    )
-                }
+                Column(
+                    modifier = modifier
+                        .heightIn(max = maxHeight)
+                        .verticalScroll(rememberScrollState())
+                        .padding(vertical = 8.dp),
+                    content = content,
+                )
             }
         }
     }
 }
 
-private fun Modifier.wipeReveal(progress: Float): Modifier = drawWithContent {
-    drawContent()
-    if (progress >= 1f) return@drawWithContent
-    val edge = RevealEdgeFraction
-    val head = progress.coerceIn(0f, 1f)
-    val tail = (progress - edge).coerceIn(0f, 1f)
-    drawRect(
-        brush = Brush.verticalGradient(
-            0f to Color.Black,
-            tail to Color.Black,
-            head to Color.Transparent,
-            1f to Color.Transparent,
-        ),
-        blendMode = BlendMode.DstIn,
-    )
+private class RectShape(private val rect: Rect) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
+        Outline.Rectangle(rect)
 }
